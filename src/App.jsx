@@ -1,8 +1,9 @@
 import './App.css'
+import SimpleFormTable from './components/SimpleForm'
 
 function App() {
   return (
-      <p className='text-2xl bg-red-500'>Hello world</p>
+      <SimpleFormTable />
   )
 }
 
