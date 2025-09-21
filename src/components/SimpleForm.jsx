@@ -1,22 +1,40 @@
 import { useState } from "react";
 
 export default function SimpleFormTable() {
-    const [nom, setNom] = useState([]);
+    const [nom, setNom] = useState([{
+      id: 1,
+      nom: 'claudia'
+    }]);
     const [input, setInput] = useState("")
+    const [editId, setEditId] = useState(null)
 
     const handleClick = (e) => {
-        e.preventDefault();
-
+      e.preventDefault();
+  
+      if (editId) {
+        // mode édition
+        setNom(
+          nom.map((item) =>
+            item.id === editId ? { ...item, nom: input } : item
+          )
+        );
+        setEditId(null);
+      } else {
+        // mode ajout
         const newItem = {
-            id: nom.length + 1,
-            nom: input
-        }
-
-        setNom([...nom, newItem ])
-        
-       setInput("")
-        console.log(nom)
-    }
+          id: nom.length + 1,
+          nom: input,
+        };
+        setNom([...nom, newItem]);
+      }
+  
+      setInput("");
+    };
+  
+    const recupereValue = (item) => {
+      setInput(item.nom); // remplir l’input avec la valeur de la ligne
+      setEditId(item.id); // activer le mode édition
+    };
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 p-4">
       {/* Form */}
@@ -32,7 +50,7 @@ export default function SimpleFormTable() {
           type="submit"
           className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition"
         >
-          Envoyer
+           {editId ? "Modifier" : "Envoyer"}
         </button>
       </form>
 
@@ -50,6 +68,14 @@ export default function SimpleFormTable() {
                     <tr key={item.id}>
                         <td className="border border-gray-300 px-4 py-2">{item.id}</td>
                         <td className="border border-gray-300 px-4 py-2">{item.nom}</td>
+                        <td className="border border-gray-300 px-4 py-2">
+                        <button
+                  onClick={() => recupereValue(item)}
+                  className="px-2 py-1 bg-green-300 text-black rounded hover:bg-green-400 transition"
+                >
+                  Editer
+                </button>                        
+                </td>
                     </tr>
                 )
             })}
